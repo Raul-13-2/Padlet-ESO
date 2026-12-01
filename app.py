@@ -24,6 +24,13 @@ def mates():
 @app.route('/chomik')
 def chomik():
     return render_template('chomik.html')
+@app.route("/prueba")
+def prueba():
+    ip = request.remote_addr
+    return "Pruebas"
+@app.route("/ip")
+def ip():
+    return f"La ip del visitante es: {request.remote_addr}"
 
 @app.route("/api")
 def api():
