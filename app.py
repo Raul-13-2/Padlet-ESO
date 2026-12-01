@@ -4,6 +4,7 @@ import csv
 url = "https://docs.google.com/spreadsheets/d/1sfp7PK89RgPgktWJJDREiZKOrSq_W8Jzx020GBvuq0A/export?format=csv"
 app = Flask(__name__)
 app.json.ensure_ascii = False
+ip_visitante = "Nadie entró en /prueba"
 class deure:
     def __init__(self, titol, deure, data):
         self.titol = titol
@@ -27,6 +28,7 @@ def chomik():
     return render_template('chomik.html')
 @app.route("/prueba")
 def prueba():
+    global ip_visitante
     ip_visitante = request.headers.get('X-Forwarded-For', request.remote_addr)
     return "Pruebas"
 @app.route("/ip")
