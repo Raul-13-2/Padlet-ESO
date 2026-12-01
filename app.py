@@ -27,11 +27,11 @@ def chomik():
     return render_template('chomik.html')
 @app.route("/prueba")
 def prueba():
-    ip = request.remote_addr
+    ip_visitante = request.headers.get('X-Forwarded-For', request.remote_addr)
     return "Pruebas"
 @app.route("/ip")
 def ip():
-    return f"La ip del visitante es: {ip}"
+    return f"La ip del visitante es: {ip_visitante}"
 
 @app.route("/api")
 def api():
