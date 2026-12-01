@@ -1,8 +1,9 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import requests
 import csv
 url = "https://docs.google.com/spreadsheets/d/1sfp7PK89RgPgktWJJDREiZKOrSq_W8Jzx020GBvuq0A/export?format=csv"
 app = Flask(__name__)
+app.json.ensure_ascii = False
 class deure:
     def __init__(self, titol, deure, data):
         self.titol = titol
