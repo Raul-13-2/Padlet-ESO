@@ -31,7 +31,7 @@ def prueba():
     return "Pruebas"
 @app.route("/ip")
 def ip():
-    return f"La ip del visitante es: {request.remote_addr}"
+    return f"La ip del visitante es: {ip}"
 
 @app.route("/api")
 def api():
